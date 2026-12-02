@@ -1,0 +1,30 @@
+services:
+  emqx:
+    image: emqx/emqx:5.8.0
+    container_name: suinda-emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"     # MQTT (ESP32, ingestor)
+      - "8083:8083"     # MQTT sobre WebSocket (UI Vue)
+      - "18083:18083"   # Dashboard web
+    volumes:
+      - emqx_data:/opt/emqx/data
+
+  postgres:
+    image: postgres:16
+    container_name: suinda-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: suinda
+      POSTGRES_PASSWORD: suinda123
+      POSTGRES_DB: suinda
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ../db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  emqx_data:
+  pg_data:
+  
