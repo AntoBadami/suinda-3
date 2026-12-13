@@ -1,3 +1,3 @@
 idf_component_register(SRCS "main.c"
                        INCLUDE_DIRS "."
-                       REQUIRES dsp_engine esp-dsp)
+                       REQUIRES doa_solver dsp_engine)
