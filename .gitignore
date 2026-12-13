@@ -3,4 +3,4 @@ firmware/build/
 firmware/sdkconfig
 firmware/components/mqtt_suinda/include/mqtt_config.h
 node_modules
-
+managed_components
